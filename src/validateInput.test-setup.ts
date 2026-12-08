@@ -1,6 +1,7 @@
 import { jest } from "@jest/globals";
 
 export const defaultInputs: Record<string, string> = {
+  "app-id": "",
   "base-environment": "",
   branch: "",
   "commit-sha": "",

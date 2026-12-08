@@ -1,5 +1,5 @@
 name: "Upload build to QA Wolf"
-description: "Uploads an Android .apk or .aab, or an iOS .ipa build to QA Wolf so runs can install it"
+description: "Uploads an Android, iOS, Linux Electron, Windows or Mac app build to QA Wolf so runs can install it"
 branding:
   icon: "upload-cloud"
   color: "purple"
@@ -8,7 +8,7 @@ inputs:
     description: "QA Wolf API key. You can find it in the application workspace settings page."
     required: true
   input-file-path:
-    description: "Path to the .apk, .aab or .ipa file to upload, at most 500 MB."
+    description: "Path to the .apk, .aab, .ipa, .deb, .rpm, .msi or Mac .zip file to upload, at most 1 GB by default."
     required: true
   workspace-id:
     description: "The id of the QA Wolf workspace to upload into. Required when the API key belongs to an organization or a user rather than a single workspace."
@@ -25,6 +25,9 @@ inputs:
   base-environment:
     description: "The name or alias of the environment a created ephemeral environment copies from. Only valid with ephemeral-environment."
     required: false
+  app-id:
+    description: 'The app ID flows name the build by, as in launch({ app: { id } }). Only for a Windows .msi, whose app ID is otherwise its ProductName, such as "Figma (Machine - MSI)". Other builds take the app ID in the file.'
+    required: false
   branch:
     description: "The git branch the build came from. Extracted from the event when omitted."
     required: false
@@ -39,13 +42,13 @@ outputs:
   build-id:
     description: "The id of the build QA Wolf created."
   app-id:
-    description: "The package name (Android) or bundle ID (iOS) QA Wolf read from the file. A flow launches the app with launch({ app: { id } })."
+    description: "The package name (Android, Linux) or bundle ID (iOS, Mac) QA Wolf read from the file, or for Windows the app-id input or the .msi's ProductName. A flow launches the app with launch({ app: { id } }), or a native Mac or Windows app with startApp({ id })."
   platform:
-    description: "The platform the build runs on: android or ios."
+    description: "The platform the build runs on: android, ios, linux, windows or mac."
   version:
-    description: "The versionName (Android) or CFBundleShortVersionString (iOS) of the build. Empty when the file has none."
+    description: "The versionName (Android), CFBundleShortVersionString (iOS, Mac), package version (Linux) or ProductVersion (Windows) of the build. Empty when the file has none."
   build-number:
-    description: "The versionCode (Android) or CFBundleVersion (iOS) of the build. Empty when the file has none."
+    description: "The versionCode (Android), CFBundleVersion (iOS, Mac) or RPM release (Linux) of the build. Empty when the file has none."
 runs:
   using: "node24"
   main: "dist/index.js"

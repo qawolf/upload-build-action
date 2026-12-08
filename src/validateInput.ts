@@ -39,6 +39,7 @@ export function validateInput(eventDefaults: EventDefaults): ValidationResult {
     isValid: true,
     qawolfBaseUrl,
     upload: {
+      appId: optionalInput("app-id"),
       branch: optionalInput("branch") ?? eventDefaults.branch,
       commitSha: optionalInput("commit-sha") ?? eventDefaults.commitSha,
       environment,

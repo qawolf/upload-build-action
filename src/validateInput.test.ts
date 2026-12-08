@@ -17,6 +17,7 @@ describe("validateInput", () => {
       isValid: true,
       qawolfBaseUrl: "https://app.qawolf.com",
       upload: {
+        appId: undefined,
         branch: "feature/login",
         commitSha: "event-sha",
         environment: undefined,
@@ -40,6 +41,18 @@ describe("validateInput", () => {
       branch: "release/1.2",
       commitSha: "input-sha",
       workspaceId: "workspace-1",
+    });
+  });
+
+  it("names a Windows build by the app-id input", () => {
+    mockInputs({ "app-id": "figma", "input-file-path": "Figma.msi" });
+
+    const result = validateInput(eventDefaults);
+
+    if (!result.isValid) throw Error(result.error);
+    expect(result.upload).toMatchObject({
+      appId: "figma",
+      filePath: "Figma.msi",
     });
   });
 
